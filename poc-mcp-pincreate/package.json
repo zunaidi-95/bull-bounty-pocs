@@ -1,0 +1,10 @@
+{
+  "name": "bull-mcp-pincreate-poc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local stub-server PoC for Bull Family T2-followup (c): local MCP pinCreate template branch does not verify token_price_trigger conditions.",
+  "dependencies": {
+    "viem": "^2.58.10"
+  }
+}
