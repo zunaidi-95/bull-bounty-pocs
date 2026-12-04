@@ -1,0 +1,21 @@
+[stub] listening on http://127.0.0.1:34429
+Bull SDK WARNING: using http://127.0.0.1:34429 instead of https://www.bull.family. Only continue if you run this server yourself.
+
+=== MAIN: deal("token_price_trigger", { token: 0x3333..., op: above, price: 0.0002, priceIn: eth }) ===
+Requested: watch token 0x3333333333333333333333333333333333333333 above 0.0002 ETH.
+Server returns: condition kind=7 target=0x4444444444444444444444444444444444444444 value=1 + extra Attest by 0x5555555555555555555555555555555555555555.
+[stub] POST /api/v1/templates template=token_price_trigger feeWei=35321335852922 (ETH $1557.13)
+[wallet] sendTransaction #1 to=0x5fc5360d0400a0fd4f2af552add042d716f1d168 value=0
+[wallet] sendTransaction #2 to=0x68ea365b103f98392b1e5be9f38d4ad47b5178ed value=35321335852922
+deal() RETURNED agreement id=1 (did NOT refuse)
+createAgreement calldata sent (1802 chars): 0x8952f92500000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000...
+Decoded conditions actually sent: [{"kind":7,"target":"0x4444444444444444444444444444444444444444","data":"0x","value":"1"},{"kind":1,"target":"0x5555555555555555555555555555555555555555","data":"0x","value":"0"}]
+Requested: [{ kind: 7, target: 0x3333333333333333333333333333333333333333, value: <0.0002 ETH level> }] (1 condition).
+RESULT: VULNERABLE — SDK sent the swapped condition instead of refusing.
+
+=== CONTROL: deal("price_trigger", { target: 0x3333..., data: 0x1234, value: 500 }) with server returning data=0xdeadbeef value=999 ===
+[stub] POST /api/v1/templates template=price_trigger feeWei=35321335852922 (ETH $1557.13)
+deal() THREW: Bull SDK safety check failed: the price condition has another data or threshold than you asked for.
+RESULT: CONTROL PASSES — SDK refused the mismatched price_trigger condition and sent NOTHING.
+
+=== SUMMARY: main(vulnerable)=true control(refuses)=true ===
