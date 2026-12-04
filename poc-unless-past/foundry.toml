@@ -1,0 +1,4 @@
+[profile.default]
+solc = "0.8.34"
+optimizer = false
+evm_version = "cancun"
